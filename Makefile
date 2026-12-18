@@ -26,7 +26,7 @@ MUPDF    := $(TOP)/mupdf
 # MuPDF features: no JavaScript, ICC, threads, curl, barcodes, signatures, OCR,
 # DOCX output. Base14 fonts only (tofu + tofu_cjk). PDF, XPS, EPUB, CBZ, FB2,
 # MOBI, SVG and images stay on.
-MUPDF_OPTS := OS=amiga build=release OUT=$(MUOUT) \
+MUPDF_OPTS := OS=amiga build=release OUT=$(MUOUT) APDF_PORT=$(TOP)/port \
 	CC=$(CC) CXX=$(CXX) AR=$(AR) LD=$(CROSS)ld RANLIB=$(CROSS)ranlib \
 	HAVE_X11=no HAVE_GLUT=no HAVE_WIN32=no HAVE_LIBCRYPTO=no HAVE_OBJCOPY=no \
 	HAVE_PTHREAD=no HAVE_LCMS2=no HAVE_CURL=no HAVE_LIBARCHIVE=no \

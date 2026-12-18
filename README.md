@@ -44,6 +44,27 @@ prints the render time of every page to the Shell.
   scrolling becomes a copy, and the next page's display list is built.
 - No threads, JavaScript, ICC colour management, network or barcode code.
 
+## Measured on a V4 (0.1, core 12900, 2026-12-18)
+
+`mutool draw -s t -r 80` (about a 470x660 page), per page; the viewer's own
+`TIMING` output for a 1032x650 window:
+
+| Document | Per page |
+|---|---|
+| Text PDF (38 pages, embedded TrueType) | 160-250 ms, first page 820 ms (font load) |
+| Same at 160 dpi | 200-380 ms |
+| 349-page PDF | 220 ms |
+| EPUB | 60-620 ms, 215 ms average |
+| Scanned PDF and CBZ (JPEG pages) | 1.4 s |
+| Slides with transparency (ApolloAMP_meets_RiVA.pdf) | 5-9 s |
+| 3000 translucent vector shapes | 48 s |
+| Viewer: page turn, text, fit page | 60-210 ms |
+| Viewer: zoom or fit width, text | 190-235 ms |
+
+Text pages render the same as MuPDF on the Mac (text extraction byte for
+byte; pixels within anti-aliasing). Transparency groups and large images are
+the slow cases; a later version will look at them.
+
 ## Build
 
 ApolloCrossDev GCC-6.50-Dev only (`~/ApolloCrossDev/Compilers/GCC-6.50-Dev`),
