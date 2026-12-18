@@ -1,0 +1,3 @@
+#!/bin/sh
+# Hide the host pkg-config from the MuPDF cross build.
+exit 1
