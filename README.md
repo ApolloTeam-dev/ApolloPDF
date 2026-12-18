@@ -33,6 +33,18 @@ prints the render time of every page to the Shell.
 | Hide toolbar and status (full view) | | `F` | |
 | Quit | | Esc, Amiga+Q | |
 
+## Screenshots
+
+On the V4 (ApolloOS R10, 1032x650 window, 0.1, 2026-12-18).
+
+| | |
+|---|---|
+| ![Fit page](docs/screenshots/fit-page.png) Fit page (default) | ![Next page](docs/screenshots/next-page.png) Next page |
+| ![Zoom](docs/screenshots/zoom.png) Zoomed in | ![Fit width](docs/screenshots/fit-width.png) Fit width |
+| ![Fit width, scrolled](docs/screenshots/fit-width-scrolled.png) Fit width, scrolled | ![Last page](docs/screenshots/last-page.png) Last page of a 38-page text PDF |
+| ![ApolloAMP slides](docs/screenshots/apolloamp-slides.png) Slides with transparency (ApolloAMP_meets_RiVA.pdf) | ![EPUB](docs/screenshots/epub.png) EPUB |
+| ![349-page PDF](docs/screenshots/long-pdf.png) Page 348 of a 349-page PDF | |
+
 ## How it is fast
 
 - Each page is parsed once into a MuPDF display list and cached (the last
