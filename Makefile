@@ -42,7 +42,7 @@ MUPDF_MAKE := $(MUPDF_ENV) $(MAKE) -C $(MUPDF) -f Makefile -f $(TOP)/port/amiga.
 
 LIBMUPDF := $(MUOUT)/libmupdf.a $(MUOUT)/libmupdf-third.a
 
-.PHONY: all mupdf mutool viewer clean dist
+.PHONY: all mupdf mutool viewer clean dist icon
 
 all: mutool viewer
 
@@ -64,3 +64,19 @@ viewer: mupdf
 clean:
 	rm -rf $(BUILD)
 	$(MAKE) -C src clean TOP=$(TOP)
+
+# The tool icon: tools/mkicon.py draws the PNGs, ApolloOS-R10-Dev's
+# tools/mkpngicon.py makes the .info (both results are in the repository).
+R10DEV ?= $(HOME)/ApolloProjects/ApolloOS-R10-Dev
+icon:
+	python3 tools/mkicon.py icons
+	python3 $(R10DEV)/tools/mkpngicon.py icons/ApolloPDF.info icons/ApolloPDF.png icons/ApolloPDF_on.png \
+		--type tool --stack 65536 --tooltype "CACHE=32" --tooltype "(TIMING)"
+
+# The SYS: tree of a release: build/dist/Tools/ApolloPDF/...
+dist: viewer
+	rm -rf $(BUILD)/dist
+	mkdir -p $(BUILD)/dist/Tools/ApolloPDF
+	cp $(BUILD)/bin/ApolloPDF icons/ApolloPDF.info $(BUILD)/dist/Tools/ApolloPDF/
+	cp COPYING $(BUILD)/dist/Tools/ApolloPDF/COPYING.txt
+	cp dist/ApolloPDF.readme $(BUILD)/dist/Tools/ApolloPDF/

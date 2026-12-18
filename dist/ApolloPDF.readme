@@ -1,0 +1,26 @@
+ApolloPDF - PDF, XPS, EPUB and CBZ viewer for ApolloOS R10
+==========================================================
+
+ApolloPDF shows PDF, XPS, EPUB, CBZ, FB2, MOBI and SVG documents on the
+Apollo V4 (68080, RTG screens). Rendering by MuPDF 1.28.2 (Artifex
+Software, Inc.).
+
+Use
+  Double-click a document, drop one on the window, or from the Shell:
+    ApolloPDF [FILE] [PAGE=n] [CACHE=mb] [TIMING]
+
+Keys
+  Cursor left/right, PageUp/PageDown, Space/Backspace   previous/next page
+  Home/End                                              first/last page
+  Cursor up/down (Shift: a screen), wheel               scroll
+  + / -  (Ctrl+wheel)                                   zoom 25-400%
+  1  100%     P  fit page     W  fit width     F  full view
+  Amiga+O open    Amiga+G go to page    Esc, Amiga+Q quit
+
+Tooltypes
+  CACHE=32   MuPDF resource store in MB (fonts, images)
+  TIMING     print the render time of every page to the Shell
+
+Licence
+  GNU Affero General Public License v3 (COPYING.txt).
+  Source: https://github.com/ApolloTeam-dev/ApolloPDF
